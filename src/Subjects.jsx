@@ -632,10 +632,31 @@ export default function App() {
             return (
               <button
                 key={item.id}
-                onClick={() => {
-                  setSidebarOpen(false);
-                  showToast(`${item.label} module selected.`);
-                }}
+               
+onClick={() => {
+  setSidebarOpen(false);
+
+  if (item.id === 'dashboard') {
+    navigate('/');
+  } else if (item.id === 'admissions') {
+    navigate('/admissions');
+  } else if (item.id === 'students') {
+    navigate('/students');
+  } else if (item.id === 'parents') {
+    navigate('/parents');
+  } else if (item.id === 'classes') {
+    navigate('/classes');
+  } else if (item.id === 'subjects') {
+    navigate('/subjects');
+  } else if (item.id === 'schedule') {
+    navigate('/class-schedule');
+  } else if (item.id === 'planner') {
+    navigate('/course-planner');
+  } else {
+    showToast(`${item.label} module selected.`);
+  }
+}}
+
                 className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
